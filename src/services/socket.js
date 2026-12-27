@@ -1,9 +1,8 @@
 
 import { io } from "socket.io-client";
+import backendUrl from "./backendUrl";
 
-const SOCKET_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
-
-const socket = io(SOCKET_URL, {
+const socket = io(backendUrl.origin + backendUrl.pathname, {
   withCredentials: true,
   transports: ["polling"],
   upgrade: false,

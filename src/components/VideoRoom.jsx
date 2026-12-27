@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Peer from "peerjs";
 import socket from "../services/socket";
+import backendUrl from "../services/backendUrl";
 
 import {
   FaVideo,
@@ -14,13 +15,14 @@ import {
 const peerOptions = {
   host:
     import.meta.env.VITE_PEER_HOST ||
-    window.location.hostname,
+    backendUrl.hostname,
 
   port: Number(
     import.meta.env.VITE_PEER_PORT ||
-      5000
+      backendUrl.port || (backendUrl.protocol === "https:" ? 443 : 80)
   ),
 
+  secure: backendUrl.protocol === "https:",
   path: "/peerjs",
 };
 
